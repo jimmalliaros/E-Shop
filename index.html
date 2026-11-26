@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini E-shop - Προϊόντα</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="navbar">
+                <li>LOGOTYPO</li>
+                <li>MENU</li>
+                <li>ANAZHTHSH</li>
+                <li><button id="product_table_button" type = "button"></button>Product Table</li>
+                <li><button id="insert_button" type="button">Insert Product</button></li>
+                <li></li>
+            </ul>
+        </nav>
+    </header>
+    <dialog id ="welcome_dialog">
+        <h1>E-Shop MiniMarket App</h1>
+        <button id = "newAcc_button">Δημιουργία Λογαριασμού</button>
+        <p>Είστε ήδη μέλος;</p>
+        <button id = "welcome_login_button">Σύνδεση Λογαριασμού</button>
+    </dialog>
+
+
+    <dialog id="user_dialog">
+        <form id="login_form">
+            <fieldset>
+                 <legend>Σύνδεση Πελάτη/Διαχειριστή</legend>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" placeholder="myemail@gmail.com"
+                    pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/" title="Μη έγκυρη διεύθυνση email">
+                    <hr>
+
+                    <label for="password">Κωδικός Πρόσβασης:</label>
+                    <input type="text" id="password" name="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Τουλάχιστον 8 χαρακτήρες,1 αριθμός,1 κεφαλαίο και 1 πεζό γράμμα">
+                    <hr>
+
+                    <button type="click" id="login_button">Σύνδεση</button>
+            </fieldset>
+        </form>
+    </dialog>
+
+
+    <dialog id="newAcc_dialog">  
+        <form id ="newAcc_form">
+            <fieldset>
+                <legend>Δημιουργία Λογαριασμού</legend>
+                <label for="first_name">Όνομα:</label>
+                <input type="text" id="name" name = "first_name" placeholder="ΓΙΑΝΝΗΣ" required>
+                <hr>
+                <label for="last_name">Έπώνυμο:</label>
+                <input type="text" id="last_name" name = "last_name" placeholder="ΠΑΠΑΔΟΠΟΥΛΟΣ" required>
+                <hr>
+                <label for="email">Email:</label>
+                <input type="text" id="email" name = "email" placeholder="myemail@gmail.com" 
+                pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/" required>
+                <hr>
+                <label for="role">Ρόλος:</label>
+                <select id ="role" required>
+                            <option value="user">User</option>
+                            <option value="admin" selected>Admin</option>
+                </select>
+                <hr>
+                <label for="password">Κωδικός Πρόσβασης:</label>
+                    <input type="text" id="password" name="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Τουλάχιστον 8 χαρακτήρες,1 αριθμός,1 κεφαλαίο και 1 πεζό γράμμα" required>
+                <hr>
+                <label for="confirm_password">Επαλήθευση Κωδικού Πρόσβασης:</label>
+                <input type="text" id="password" name="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Τουλάχιστον 8 χαρακτήρες,1 αριθμός,1 κεφαλαίο και 1 πεζό γράμμα" required>
+            </fieldset>
+            <hr>
+        </form>
+    </dialog>
+    <dialog id="productDialog">
+        <legend>Φόρμα Εισαγωγής Προϊόντος</legend>
+        <form id="productForm" novalidate>
+            <label for="name">Όνομα:</label>
+            <input id="name" name="name" placeholder="ΓΑΛΑ 1ΛΙΤΡΟ" pattern="[Α-Ω0-9 \-]+" required>
+            <span class="msg" id="nameMsg"></span>
+            <hr>
+
+            <label for="category">Κατηγορία:</label>
+            <input type="text" id="category" name="category" placeholder="ΓΑΛΑΚΤΟΚΟΜΙΚΑ" required>
+            <span class="msg" id="categoryMsg"></span>
+            <hr>
+
+            <label for="price">Τιμή:</label>
+            <input type="number" id="price" min="0" step="0.01" name="price" placeholder="3.42" required>
+            <span class="msg" id="priceMsg"></span>
+            <hr>
+
+            <label for="quantity">Ποσότητα:</label>
+            <input type="number" min="0" step="1" id="quantity" name="quantity" placeholder="15" required>
+            <span class="msg" id="quantityMsg"></span>
+            <hr>
+
+            <button type="submit">Εισαγωγή</button>
+            <button type="button" id = "cancelButton">Ακύρωση</button>
+        </form>
+    </dialog>
+
+
+    <script src="logic.js"></script>
+</body>
+</html>
